@@ -3,7 +3,7 @@ function log(label, ...details) {
   const time = new Date().toISOString().slice(11, 19);
   const detail = details.join(" ").replace(/https:\/\/\S+/, u => new URL(u).hostname);
   window.dispatchEvent(new CustomEvent("apilog", {
-    detail: `${time} ${label} ${detail}`.slice(0, 90),
+    detail: `${time} ${label} ${detail}`,
   }));
 }
 
