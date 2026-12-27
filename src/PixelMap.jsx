@@ -133,6 +133,10 @@ export default function PixelMap() {
         <button onClick={() => setSelected(null)}>Close</button>
       </aside>
       )}
+      <a className="repo" href="https://github.com/jreeves4/WeatherDashboard"
+        target="_blank" rel="noreferrer">
+        https://github.com/jreeves4/WeatherDashboard
+      </a>
       <LogFeed />
     </div>
   );

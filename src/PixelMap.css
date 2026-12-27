@@ -51,5 +51,11 @@ aside {
 }
 .log div { flex-shrink: 0; }
 
+.repo {
+  position: absolute; right: 10px; top: 0;
+  z-index: 2; color: #007aa8; text-decoration: none;
+}
+.repo:hover { text-decoration: underline; }
+
 .hit { fill: transparent; cursor: pointer; }
 @keyframes grow { to { transform: scale(1.6); } }
