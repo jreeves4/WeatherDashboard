@@ -7,11 +7,11 @@ body, button, h2, h3 {
 h2 { font-size: 28px; font-weight: 400; }
 h3 { font-size: 24px; font-weight: 400; }
 body { margin: 0; overflow: hidden; }
-.screen { position: fixed; inset: 0; background: #030605; color: #00bbff; }
+.screen { position: fixed; inset: 0; background: #030605; color: #007aa8; }
 svg { display: block; width: 100%; height: 100%; }
 aside {
   position: absolute; right: 1rem; bottom: 1rem; padding: 1rem;
-  background: #030605; border: 1px solid #00bbff;
+  background: #030605; border: 1px solid #007aa8;
 }
 .cell {
   fill: transparent;
@@ -22,12 +22,23 @@ aside {
 }
 .pop {
   fill: #030605;
-  stroke: #00bbff;
+  stroke: #007aa8;
   stroke-width: 1;
   pointer-events: none;
   transform-box: fill-box; transform-origin: center;
-  animation: grow .15s forwards;
+  animation: grow .05s forwards;
 }
+
+.log {
+  position: absolute; left: 1rem; bottom: 1rem;
+  max-height: calc(100vh - 2rem); overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  text-align: left;
+  font-size: 14px; line-height: 1.1; opacity: 0.6;
+  white-space: nowrap; pointer-events: none;
+  color: #007ba876;
+}
+.log div { flex-shrink: 0; }
 
 .hit { fill: transparent; cursor: pointer; }
 @keyframes grow { to { transform: scale(1.6); } }

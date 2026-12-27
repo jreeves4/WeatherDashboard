@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { geoContains } from "d3-geo";
 import { feature } from "topojson-client";
+import { loggedFetch } from "./loggedFetch";
+import LogFeed from "./LogFeed";
 import us from "us-atlas/nation-10m.json";
 import "./PixelMap.css";
 
@@ -34,7 +36,7 @@ async function lookup(lat, lon, signal) {
     returnGeometry: "false",
     f: "json",
   });
-  const res = await fetch(
+  const res = await loggedFetch(
     "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/" +
     `Places_CouSub_ConCity_SubMCD/MapServer/1/query?${params}`,
     { signal }
@@ -82,7 +84,7 @@ export default function PixelMap() {
       "&current=temperature_2m,wind_speed_10m,relative_humidity_2m" +
       "&temperature_unit=fahrenheit&wind_speed_unit=mph";
 
-    fetch(url, { signal: controller.signal })
+    loggedFetch(url, { signal: controller.signal })
       .then(res => {
         if (!res.ok) throw new Error(res.status);
         return res.json();
@@ -131,6 +133,7 @@ export default function PixelMap() {
         <button onClick={() => setSelected(null)}>Close</button>
       </aside>
       )}
+      <LogFeed />
     </div>
   );
 }
