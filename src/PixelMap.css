@@ -1,0 +1,25 @@
+body { margin: 0; overflow: hidden; }
+.screen { position: fixed; inset: 0; background: #030605; color: #00bbff; }
+svg { display: block; width: 100%; height: 100%; }
+aside {
+  position: absolute; right: 1rem; bottom: 1rem; padding: 1rem;
+  background: #030605; border: 1px solid #00bbff;
+}
+.cell {
+  fill: transparent;
+  stroke: #007aa8;
+  stroke-width: .8;
+  cursor: pointer;
+  pointer-events: none;
+}
+.pop {
+  fill: #030605;
+  stroke: #00bbff;
+  stroke-width: 1;
+  pointer-events: none;
+  transform-box: fill-box; transform-origin: center;
+  animation: grow .15s forwards;
+}
+
+.hit { fill: transparent; cursor: pointer; }
+@keyframes grow { to { transform: scale(1.6); } }
